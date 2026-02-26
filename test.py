@@ -10,8 +10,27 @@ env_path = Path(__file__).resolve().parent / ".env"
 load_dotenv(dotenv_path=env_path)
 
 invoke_url = "https://integrate.api.nvidia.com/v1/chat/completions"
-stream = True
-query = "Describe the scene"
+stream = False
+
+query = (
+    "You are a transit infrastructure inspector. "
+    "Classify this image into exactly ONE of the following disciplines based on what is shown:\n\n"
+    "- FARE COLLECTION: Fare gates, Clipper card dispensers, add-on machines, parking pay machines, change dispensers\n"
+    "- BUILDINGS: Station and parking lots only — cracked floors, cracked walls, columns, water intrusion, paint, vandalism, doors, parking lots, missing signs, drainage issues\n"
+    "- COMMS: Emergency telephones, electronic destination signs, old telephones\n"
+    "- ELEVATOR AND ESCALATOR: All elevator and escalator related issues (except cleaning — that is System Service)\n"
+    "- GROUNDS: Landscaping, fencing, maintaining outdoor spaces, grass, trimming, irrigation systems, tree removals\n"
+    "- MECHANICAL: Fire suppression (sprinklers, extinguishers), piping (water, in/out of station), HVAC, ventilation fans\n"
+    "- SYSTEM SERVICE: Cleaning stations and trains, garbage collection, spills on floors, bathroom cleaning\n"
+    "- STRUCTURES: Non-station structures like aerials, columns, picking up trash in tracks\n"
+    "- TRACK: All track issues (except garbage in tracks — that is Structures)\n"
+    "- ELECTRICAL: Lights, light switches, electrical plugs, exposed cables, anything related to electrical systems\n"
+    "- RSS: Broken train, broken train seats, broken train windows, vandalism in train\n\n"
+    "Respond with:\n"
+    "1. Discipline: <one of the above>\n"
+    "2. Confidence: high/medium/low\n"
+    "3. Evidence: <what in the image led to this classification>"
+)
 
 kApiKey = os.getenv("API_KEY")
 
@@ -124,7 +143,8 @@ def chat_with_media(infer_url, media_files, query: str, stream: bool = False):
             if line:
                 print(line.decode("utf-8"))
     else:
-        print(response.json())
+        result = response.json()
+        print(result["choices"][0]["message"]["content"])
 
 if __name__ == "__main__":
     """ Usage:
