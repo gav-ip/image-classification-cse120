@@ -148,9 +148,9 @@ def chat_with_media(infer_url, media_files, query: str, stream: bool = False):
 
 if __name__ == "__main__":
     """ Usage:
-        python test.py                                    # Text-only
-        python test.py sample.mp4                         # Single video
-        python test.py sample1.png sample2.png            # Multiple images
+        python nemotron.py                                    # Text-only
+        python nemotron.py sample.mp4                         # Single video
+        python nemotron.py sample1.png sample2.png            # Multiple images
     """
 
     media_samples = list(sys.argv[1:])
